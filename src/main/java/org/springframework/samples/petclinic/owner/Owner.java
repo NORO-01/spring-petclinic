@@ -34,6 +34,8 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.NotBlank;
 
+import java.time.LocalDateTime;
+
 /**
  * Simple JavaBean domain object representing an owner.
  *
@@ -66,6 +68,9 @@ public class Owner extends Person {
 	@OrderBy("name")
 	private final List<Pet> pets = new ArrayList<>();
 
+	@Column(name = "updated_at")
+	private LocalDateTime updatedAt;
+	
 	public String getAddress() {
 		return this.address;
 	}
@@ -142,6 +147,14 @@ public class Owner extends Person {
 			}
 		}
 		return null;
+	}
+
+	public LocalDateTime getUpdatedAt() {
+	    return updatedAt;
+	}
+	
+	public void setUpdatedAt(LocalDateTime updatedAt) {
+	    this.updatedAt = updatedAt;
 	}
 
 	@Override
